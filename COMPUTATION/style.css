@@ -1,0 +1,408 @@
+.section-title {
+	font-family: 'Didot', 'Bodoni MT', 'Georgia', serif;
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: -0.02em;
+	font-size: clamp(32px, 6vw, 72px);
+	color: #000;
+	margin: 0 0 2.2rem 0;
+	line-height: 0.9;
+	text-align: left;
+}
+.below .text-columns {
+	text-align: left;
+	display: block;
+}
+.below .text-columns > p {
+	text-align: left;
+}
+/* Minimal stylesheet reset */
+html, body {
+	height: 100%;
+}
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	font-family: Helvetica, Arial, sans-serif;
+	background: #fff;
+	color: #111;
+}
+.container {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 2rem;
+}
+.placeholder{
+	color: #666;
+	font-size: 1rem;
+}
+/* Two-column split: left background image, right content */
+.split{
+	display:flex;
+	min-height:100vh;
+}
+.left{
+	flex: 0 0 50%;
+	min-width: 50%;
+	min-height: 100vh;
+	/* left pane styling */
+	display:flex;
+	flex-direction:column;
+	justify-content:center;
+	align-items:flex-start;
+	padding-left:6%;
+	background: none;
+}
+
+.left-title{
+  margin: 0;
+  color: #000;
+	font-family: 'Didot', 'Bodoni MT', 'Georgia', serif;
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: -0.02em;
+	line-height: 0.85;
+	width: 100%;
+}
+
+.left-title span{
+	display: block;
+	width: 100%;
+	/* very large, responsive headline filling the left pane */
+	font-size: clamp(40px, 8vw, 120px);
+	line-height: 0.9;
+	margin: 0;
+}
+
+/* Make the first two words slightly smaller if needed to balance layout */
+.left-title span:nth-child(1), .left-title span:nth-child(2){
+	font-size: clamp(36px, 7vw, 100px);
+}
+
+@media (max-width:800px){
+	.left{ padding-left: 4%; align-items:center; }
+	.left-title{ text-align:center; }
+	.left-title span{ font-size: 2.4rem; }
+}
+
+@media (max-width:800px){
+  .left{ padding-left: 4%; align-items:center; }
+  .left-title{ font-size: 2.2rem; text-align:center; }
+}
+.right{
+	flex: 1 1 50%;
+	min-width: 50%;
+}
+
+/* Right pane uses image.1.jpeg as a full-side background (whole image visible) */
+.right{
+	background-image: url('image1.jpg');
+	background-size: contain;
+	background-repeat: no-repeat;
+	/* align image to the right edge of the right pane */
+	background-position: right center;
+}
+/* Two-column text formatting for right pane */
+.right .container .text-columns{
+	column-count: 2;
+	column-gap: 1.5rem;
+	column-fill: balance;
+	hyphens: auto;
+	text-align: justify;
+	line-height: 1.6;
+	font-size: 0.95rem;
+}
+@media (max-width:800px){
+	.right .container .text-columns{ column-count: 1; font-size: 1rem; }
+}
+/* Utility */
+.sr-only { position: absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+
+@media (max-width:800px){
+	.split{ flex-direction: column; }
+	.left{ min-height: 40vh; flex-basis: auto; min-width:100%; }
+	.right{ min-width: 100%; }
+}
+
+/* Below-section (acts as a second page) */
+/* Second page: center content, no left/right split */
+.below{
+	min-height: 100vh;
+	padding: 4rem 4%;
+	background: #fff;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.below h2.section-title {
+	font-family: 'Didot', Georgia, serif;
+	font-size: clamp(28px, 4vw, 48px);
+	margin: 0 0 1.5rem 0;
+	text-align: center;
+	width: 100%;
+}
+.below p{ color: #222; font-size: 1rem; line-height: 1.6; }
+
+/* Use Times New Roman for the article text on the second page */
+.below, .below .text-columns, .below p{
+	font-family: 'Times New Roman', Times, serif;
+}
+
+/* Magazine-style two equal columns for article text */
+.below .text-columns{
+	column-count: 2;
+	column-gap: 3rem;
+	column-fill: balance;
+	hyphens: none;
+	text-align: justify;
+	line-height: 1.7;
+	font-size: 1rem;
+	width: 100%;
+	max-width: 900px;
+	margin: 0 auto;
+}
+.below .text-columns p{ break-inside: avoid; margin: 0 0 1rem; }
+@media (max-width:800px){
+	.below .text-columns{ column-count: 1; font-size: 1rem; }
+}
+
+
+/* FINAL OVERRIDE: make the headline container match the longest word (FASHION)
+   and ensure the border fully surrounds it. This must come last to win. */
+.left-title {
+	display: inline-block !important;
+	width: auto !important;
+	border: 6px solid #000 !important;
+	padding: 0.08em 0.7em !important;
+	box-sizing: border-box !important;
+}
+.left-title span {
+	display: block !important;
+	width: auto !important;
+	max-width: none !important;
+	white-space: nowrap !important;
+	overflow: visible !important;
+	font-size: clamp(64px, 9.5vw, 180px) !important;
+	line-height: 0.92 !important;
+}
+
+
+/* Ensure each headline word stays on its own line */
+.left-title span{
+    white-space: nowrap !important;
+    hyphens: none !important;
+    overflow-wrap: normal !important;
+}
+
+/* Final override: make each span size to its content so the border
+   (on the inline-block `.left-title`) will fit exactly to the longest word */
+.left-title{ display:inline-block !important; width:auto !important; }
+.left-title span{
+	display:block !important;
+	width:auto !important;
+	max-width:none !important;
+	white-space: nowrap !important;
+	hyphens: none !important;
+	overflow-wrap: normal !important;
+	margin: 0 0 0.06em 0 !important;
+	font-size: clamp(64px, 9.5vw, 180px) !important;
+	line-height: 0.92 !important;
+}
+
+
+/* Strong override to prevent the left headline from overlapping the right image.
+   Keeps the headline left-aligned, constrains font-size, and ensures it wraps
+   inside the left pane across large viewports. */
+.left{
+	align-items: flex-start !important;
+	text-align: left !important;
+	padding-left: 6% !important;
+	padding-right: 4% !important;
+	overflow: visible; /* allow wrapping but keep inside the pane */
+}
+.left-title{
+	width:100%;
+	max-width: 100%;
+}
+.left-title span{
+	display:block;
+	width:100%;
+	max-width: 100%;
+	margin: 0 0 0.1em 0;
+	/* all words equal size and larger — conservative clamp to avoid overlap */
+	font-size: clamp(64px, 8.5vw, 160px) !important;
+	line-height: 0.92;
+	word-break: break-word;
+}
+/* make first two words the same size as the last word */
+.left-title span:nth-child(1), .left-title span:nth-child(2){
+	font-size: clamp(64px, 8.5vw, 160px) !important;
+}
+
+@media (min-width:1500px){
+	/* cap the headline on very wide screens so it never intrudes */
+	.left-title span{ font-size: 110px !important; }
+	.left-title span:nth-child(1), .left-title span:nth-child(2){ font-size: 86px !important; }
+}
+
+
+/* Override: center the left title and ensure it stays within the left pane */
+.left{
+	display:flex !important;
+	flex-direction:column;
+	justify-content:center !important;
+	align-items:flex-start !important; /* left-align headline */
+	padding: 0 3%;
+	text-align:left;
+	overflow:visible;
+}
+
+.left-title{ /* ensure title fills the left pane */
+	width:100%;
+	margin:0;
+}
+
+/* Add a tight black border around the headline block */
+.left-title {
+	display: inline-block;
+	width: auto !important;
+	border: 6px solid #000;
+	padding: 0.08em 0.7em;
+	box-sizing: border-box;
+	background: transparent;
+}
+
+@media (max-width:800px){
+	.left-title { border-width: 4px; padding: 0.12em 0.6em; }
+}
+
+/* Remove the box around the headline: final override */
+.left-title {
+	display: block !important;
+	width: 100% !important;
+	border: none !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+}
+
+@media (max-width:800px){
+	.left-title { border: none !important; padding: 0 !important; }
+}
+
+.left-title span{
+	display:block;
+	width:100%;
+	max-width: 95%;
+	margin: 0 0 0.06em 0;
+	/* slightly smaller so the headline sits more comfortably */
+	font-size: clamp(64px, 9.5vw, 180px) !important;
+	line-height: 0.92;
+}
+
+/* keep all words the same size */
+.left-title span:nth-child(1), .left-title span:nth-child(2){
+	font-size: clamp(64px, 9.5vw, 180px) !important;
+}
+
+@media (max-width:800px){
+	.left{ padding: 1.5rem 4%; }
+	.left-title span{ font-size: 2.4rem; }
+}
+/* Basic starter stylesheet */
+html, body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: Helvetica, Arial, sans-serif;
+	background: #ffffff;
+	color: #111;
+	position: relative;
+}
+
+/* Masthead */
+.masthead-meta{
+	position: absolute;
+	top: 8px;
+	left: 2%;
+	font-size: 0.95rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #b21b1b; /* accent red like magazine */
+	z-index: 40;
+}
+
+.masthead{
+	position: absolute;
+	left: 4%;
+	top: 18px;
+	margin: 0;
+	font-family: 'Didot', 'Georgia', serif;
+	font-weight: 400;
+	font-size: clamp(72px, 18vw, 200px);
+	line-height: 0.82;
+	letter-spacing: -0.02em;
+	color: #000;
+	z-index: 30;
+	pointer-events: none;
+}
+
+.container {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 2rem;
+}
+
+/* Two-column split: left background image, right content */
+.split{
+	display:flex;
+	min-height:100vh;
+}
+
+.left{
+	flex: 0 0 50%;
+	min-width: 50%;
+	min-height: 100vh;
+	/* center title horizontally and vertically in left pane */
+	display:flex;
+	flex-direction:column;
+	justify-content:center;
+	align-items:center;
+	padding: 0 4%;
+	background: none;
+}
+
+.right{
+	flex: 1 1 50%;
+	min-width: 50%;
+}
+
+/* Two-column text formatting for right pane */
+.right .container .text-columns{
+	column-count: 2;
+	column-gap: 1.5rem;
+	column-fill: balance;
+	hyphens: auto;
+	text-align: justify;
+	line-height: 1.6;
+	font-size: 0.95rem;
+}
+
+@media (max-width:800px){
+	.right .container .text-columns{ column-count: 1; font-size: 1rem; }
+}
+
+/* Utility */
+.sr-only { position: absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+
+@media (max-width:800px){
+	.split{ flex-direction: column; }
+	.left{ min-height: 40vh; flex-basis: auto; min-width:100%; }
+	.right{ min-width: 100%; }
+}
+
